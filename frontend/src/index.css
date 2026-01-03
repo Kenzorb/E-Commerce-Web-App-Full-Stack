@@ -1,5 +1,17 @@
+@import url('https://fonts.googleapis.com/css2?family=Cedarville+Cursive&family=Krona+One&family=Manrope:wght@200..800&family=Norican&family=Outfit:wght@100..900&family=Prata&display=swap');
+
 @import "tailwindcss";
 
 a.active hr {
   display: block;
+}
+
+*{
+  font-family: "Outfit";
+}
+
+.prata-regular {
+  font-family: "Prata", serif;
+  font-weight: 400;
+  font-style: normal;
 }
