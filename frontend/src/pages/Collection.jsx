@@ -9,10 +9,38 @@ const Collection = () => {
     const { products } = useContext(ShopContext)
     const [showFilter, setShowFilter] = useState(false)
     const [filterProducts, setFilterProducts] = useState([])
+    const [category, setCategory] = useState([])
+    const [subCategory, setSubCategory] = useState([])
+
+    const toggleCategory = (e) => {
+        if(category.includes(e.target.value)){
+            setCategory(prev => prev.filter(item => item !== e.target.value))
+        }
+        else{
+            setCategory(prev => [...prev, e.target.value])
+        }
+    }
+
+    const toggleSubCategory = (e) => {
+        if(subCategory.includes(e.target.value)){
+            setSubCategory(prev => prev.filter(item => item !== e.target.value))
+        }
+        else{
+            setSubCategory(prev => [...prev, e.target.value])
+        }
+    }
 
     useEffect(() => {
         setFilterProducts(products)
     }, [])
+
+    useEffect(() => {
+        console.log(category)
+    }, [category])
+
+    useEffect(() => {
+        console.log(subCategory)
+    }, [subCategory])
 
     return (
         <div className='flex flex-col sm:flex-row gap-1 sm:gap-10 pt-10 border-t'>
@@ -27,13 +55,13 @@ const Collection = () => {
                     <p className='mb-3 text-sm font-medium'>CATEGORIES</p>
                     <div className='flex flex-col gap-2 text-sm font-light text-gray-700'>
                         <p className='flex gap-2'>
-                            <input className='w-3' type='checkbox' value={'Men'} /> Men
+                            <input className='w-3' type='checkbox' value={'Men'} onChange={toggleCategory} /> Men
                         </p>
                         <p className='flex gap-2'>
-                            <input className='w-3' type='checkbox' value={'Women'} /> Women
+                            <input className='w-3' type='checkbox' value={'Women'} onChange={toggleCategory} /> Women
                         </p>
                         <p className='flex gap-2'>
-                            <input className='w-3' type='checkbox' value={'Kids'} /> Kids
+                            <input className='w-3' type='checkbox' value={'Kids'} onChange={toggleCategory} /> Kids
                         </p>
                     </div>
                 </div>
@@ -43,13 +71,13 @@ const Collection = () => {
                     <p className='mb-3 text-sm font-medium'>TYPE</p>
                     <div className='flex flex-col gap-2 text-sm font-light text-gray-700'>
                         <p className='flex gap-2'>
-                            <input className='w-3' type='checkbox' value={'Topwear'} /> Topwear
+                            <input className='w-3' type='checkbox' value={'Topwear'} onChange={toggleSubCategory} /> Topwear
                         </p>
                         <p className='flex gap-2'>
-                            <input className='w-3' type='checkbox' value={'Bottomwear'} /> Bottomwear
+                            <input className='w-3' type='checkbox' value={'Bottomwear'} onChange={toggleSubCategory} /> Bottomwear
                         </p>
                         <p className='flex gap-2'>
-                            <input className='w-3' type='checkbox' value={'Winterwear'} /> Winterwear
+                            <input className='w-3' type='checkbox' value={'Winterwear'} onChange={toggleSubCategory} /> Winterwear
                         </p>
                     </div>
                 </div>
