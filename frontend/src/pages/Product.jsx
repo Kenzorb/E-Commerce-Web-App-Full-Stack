@@ -74,8 +74,20 @@ const Product = () => {
                         <p>Easy return and exchange policy within 7 days</p>
                     </div>
                 </div>
-
             </div>
+
+            {/* Description & Review Section */}
+            <div className='mt-20'>
+                <div className='flex'>
+                    <p className='border px-5 py-3 text-sm'>Description</p>
+                    <p className='border px-5 py-3 text-sm'>Reviews (122)</p>
+                </div>
+                <div className='flex flex-col gap-4 border px-6 py-6 text-sm text-gray-500'>
+                    <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Repudiandae, sequi? Harum excepturi autem id eius placeat quibusdam perferendis, reiciendis, ipsam aut iste natus voluptas praesentium rem itaque tenetur neque ex.</p>
+                    <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Quod, nam. Assumenda facere soluta doloremque exercitationem error, quas, hic velit repudiandae sed at nobis voluptas non id eveniet veniam aperiam tenetur.</p>
+                </div>
+            </div>
+
         </div>
     ) : <div className='opacity-0'></div>
 }
