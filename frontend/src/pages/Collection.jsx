@@ -44,9 +44,6 @@ const Collection = () => {
         setFilterProducts(productsCopy)
     }
 
-    useEffect(() => {
-        setFilterProducts(products)
-    }, [])
 
     useEffect(() => {
         applyFilter()
