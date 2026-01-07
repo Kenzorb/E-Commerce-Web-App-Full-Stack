@@ -64,8 +64,26 @@ const ShopContextProvider = (props) => {
         setCardItems(cartData)
     }
 
+    const getCartAmount = () => {
+        let totalAmount = 0
+        for(const items in cartItems){
+            let itemInfo = products.find((product) => product._id === items)
+            for(const item in cartItems[items]){
+                try{
+                    if(cartItems[items][item] > 0){
+                        totalAmount = totalAmount + itemInfo.price * cartItems[items][item]
+                    }
+                }
+                catch{
+
+                }
+            }
+        }
+        return totalAmount
+    }
+
     const value = {
-        products, currency, delivery_fee, search, setSearch, showSearch, setShowSearch, cartItems, addToCart, getCartCount, updateQuantity
+        products, currency, delivery_fee, search, setSearch, showSearch, setShowSearch, cartItems, addToCart, getCartCount, updateQuantity, getCartAmount
     }
 
     return (
