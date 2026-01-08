@@ -1,0 +1,18 @@
+import express from 'express'
+import cors from 'cors'
+import 'dotenv/config'
+
+// App Config
+const app = express()
+const port = process.env.PORT || 4000
+
+// Middlewares
+app.use(express.json()) // All incoming requests will be in json format
+app.use(cors()) // Can access backend from any IP. Allows cross-origin-resource-sharing
+
+// api endpoints
+app.get('/', (request, response) => {
+    response.send("API Working")
+})
+
+app.listen(port, () => console.log('Server started on port: ' + port))    //Starting the express server
