@@ -1,6 +1,7 @@
 import express from 'express'
 import cors from 'cors'
 import 'dotenv/config'
+import connectDB from './config/mongodb.js'
 
 // App Config
 const app = express()
@@ -9,6 +10,7 @@ const port = process.env.PORT || 4000
 // Middlewares
 app.use(express.json()) // All incoming requests will be in json format
 app.use(cors()) // Can access backend from any IP. Allows cross-origin-resource-sharing
+connectDB()
 
 // api endpoints
 app.get('/', (request, response) => {
