@@ -1,0 +1,41 @@
+1. Controllers acts as an intermediary between clients requests and business logics.
+2. Handles incoming requests from routes.
+3. Instead of putting logic in routes, you can modularise the logic function in a controller, where the route will just call the controller to handle
+4. IMPORTANT: A controller handles a request: it reads input, runs logic, and sends the response.
+
+Example:
+Routes folder
+    router.post("/orders", createOrder)
+
+Controller folder
+    export const createOrder = async (req, res) => {
+        const { items, address } = req.body
+        const userId = req.user.id
+
+        const order = await Order.create({
+            user: userId,
+            items,
+            address
+        })
+
+        res.status(201).json(order)
+    }
+
+
+MENTAL MODEL EXAMPLE:
+Client (Frontend)
+   ↓
+Route (/api/products)
+   ↓
+Controller (what should happen?)
+   ↓
+Service / Model (DB, Cloudinary, Stripe)
+   ↓
+Response (JSON)
+
+
+KEEPS BACKEND ORGANIZED:
+routes/      → URL structure
+controllers/ → request handling logic
+models/      → database schema
+services/    → reusable business logic
