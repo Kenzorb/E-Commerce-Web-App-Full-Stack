@@ -3,6 +3,7 @@ import cors from 'cors'
 import 'dotenv/config'
 import connectDB from './config/mongodb.js'
 import connectCloudinary from './config/cloudinary.js'
+import userRouter from './routes/userRoute.js'
 
 // App Config
 const app = express()
@@ -15,6 +16,8 @@ connectDB()
 connectCloudinary()
 
 // api endpoints
+app.use('/api/user', userRouter)
+
 app.get('/', (request, response) => {
     response.send("API Working")
 })

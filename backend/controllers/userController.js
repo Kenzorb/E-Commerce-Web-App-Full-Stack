@@ -7,7 +7,7 @@ const loginUser = async(request, response) => {
 
 // Route for user registration
 const registerUser = async(request, response) => {
-
+    response.json({msg: "Register API Working"})
 }
 
 // Route for admin login
