@@ -76,7 +76,15 @@ const removeProducts = async(request, response) => {
 
 // function for single product info
 const singleProduct = async(request, response) => {
-    
+    try{
+        const { productId } = request.body
+        const product = await productModel.findById(productId)
+        response.json({success: true, product})
+    }
+    catch(error){
+        console.log(error)
+        response.json({success: false, message: error.message})
+    }
 }
 
 export { addProduct, listProducts, removeProducts, singleProduct }
