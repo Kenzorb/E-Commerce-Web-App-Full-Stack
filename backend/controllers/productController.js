@@ -52,7 +52,14 @@ const addProduct = async(request, response) => {
 
 // function for list product
 const listProducts = async(request, response) => {
-    
+    try{
+        const products = await productModel.find({})
+        response.json({success: true, products})
+    }
+    catch(error){
+        console.log(error)
+        response.json({success: false, message: error.message})
+    }
 }
 
 // function for removing product
