@@ -10,7 +10,33 @@ const createToken = (id) => {
 
 // Route for user login
 const loginUser = async(request, response) => {
+    try {
+        const {email, password} = request.body
 
+        const user = await userModel.findOne({email})
+
+        // checks whether user exists
+        if (!user){
+            return response.json({success: false, message: "User doesn't exists"})
+        }
+
+        // checks whether keyed in password matches registered password in database
+        const isMatch = await bcrypt.compare(password, user.password)
+
+        // create a Token
+        if(isMatch){
+            const token = createToken(user._id)
+            response.json({success: true, token})
+        }
+        else{
+            response.json({success: false, message: "Invalid credentials"})
+        }
+
+    }
+    catch(error){
+        console.log(error)
+        response.json({success: false, message: error.message})
+    }
 }
 
 // Route for user registration
