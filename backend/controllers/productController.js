@@ -2,7 +2,23 @@
 
 // function for add product
 const addProduct = async(request, response) => {
+    try {
+        const { name, description, price, category, subCategory, sizes, bestSeller } = request.body
 
+        const image1 = request.files.image1 && request.files.image1[0]
+        const image2 = request.files.image2 && request.files.image2[0]
+        const image3 = request.files.image3 && request.files.image3[0]
+        const image4 = request.files.image4 && request.files.image4[0]
+
+        console.log(name, description, price, category, subCategory, sizes, bestSeller)
+        console.log(image1, image2, image3, image4)
+
+        response.json({})
+    }
+    catch(error){
+        console.log(error)
+        response.json({success: false, message: error.message})
+    }
 }
 
 // function for list product
