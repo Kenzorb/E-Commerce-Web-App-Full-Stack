@@ -21,8 +21,8 @@ const addProduct = async(request, response) => {
             })
         )
 
-        //console.log(name, description, price, category, subCategory, sizes, bestSeller)
-        //console.log(imagesURL)
+        console.log(name, description, price, category, subCategory, sizes, bestSeller)
+        console.log(imagesURL)
 /*
         // upload metadata to mongoDB
         const productData = {
