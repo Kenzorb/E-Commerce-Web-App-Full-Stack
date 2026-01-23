@@ -1,4 +1,5 @@
 import { v2 as cloudinary } from "cloudinary"
+import productModel from "../models/productModel.js"
 
 // function for add product
 const addProduct = async(request, response) => {
@@ -12,6 +13,7 @@ const addProduct = async(request, response) => {
 
         const images = [image1, image2, image3, image4].filter((item) => item !== undefined)
 
+        // upload images to cloudinary storage
         let imagesURL = await Promise.all(
             images.map(async(item) => {
                 let result = await cloudinary.uploader.upload(item.path, {resource_type: 'image'})
@@ -19,10 +21,28 @@ const addProduct = async(request, response) => {
             })
         )
 
-        console.log(name, description, price, category, subCategory, sizes, bestSeller)
-        console.log(imagesURL)
+        //console.log(name, description, price, category, subCategory, sizes, bestSeller)
+        //console.log(imagesURL)
+/*
+        // upload metadata to mongoDB
+        const productData = {
+            name,
+            description,
+            category,
+            price: Number(price),
+            subCategory,
+            bestSeller: bestSeller === "true" ? true : false,
+            sizes: JSON.parse(sizes),
+            image: imagesURL,
+            date: Date.now()
+        }
 
-        response.json({})
+        console.log(productData)
+
+        const product = new productModel(productData)
+        await product.save()
+*/
+        response.json({success: true, message: "Product Added"})
     }
     catch(error){
         console.log(error)
