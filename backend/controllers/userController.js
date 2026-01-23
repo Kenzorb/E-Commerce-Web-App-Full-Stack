@@ -86,7 +86,20 @@ const registerUser = async(request, response) => {
 
 // Route for admin login
 const adminLogin = async(request, response) => {
-
+    try{
+        const {email, password} = request.body
+        if (email === process.env.ADMIN_EMAIL && password === process.env.ADMIN_PASSWORD){
+            const token = jwt.sign(email+password, process.env.JWT_SECRET)
+            response.json({sucess: true, token})
+        }
+        else{
+            response.json({success: false, message: "Invalid credentials"})
+        }
+    }
+    catch(error){
+        console.log(error)
+        response.json({success: false, message: error.message})
+    }
 }
 
 export { loginUser, registerUser, adminLogin }
