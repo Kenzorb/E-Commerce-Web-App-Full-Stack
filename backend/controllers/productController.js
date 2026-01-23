@@ -21,15 +21,15 @@ const addProduct = async(request, response) => {
             })
         )
 
-        console.log(name, description, price, category, subCategory, sizes, bestSeller)
-        console.log(imagesURL)
-/*
+        //console.log(name, description, price, category, subCategory, sizes, bestSeller)
+        //console.log(imagesURL)
+
         // upload metadata to mongoDB
         const productData = {
             name,
             description,
-            category,
             price: Number(price),
+            category,
             subCategory,
             bestSeller: bestSeller === "true" ? true : false,
             sizes: JSON.parse(sizes),
@@ -41,7 +41,7 @@ const addProduct = async(request, response) => {
 
         const product = new productModel(productData)
         await product.save()
-*/
+
         response.json({success: true, message: "Product Added"})
     }
     catch(error){
