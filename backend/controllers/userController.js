@@ -90,7 +90,7 @@ const adminLogin = async(request, response) => {
         const {email, password} = request.body
         if (email === process.env.ADMIN_EMAIL && password === process.env.ADMIN_PASSWORD){
             const token = jwt.sign(email+password, process.env.JWT_SECRET)
-            response.json({sucess: true, token})
+            response.json({success: true, token})
         }
         else{
             response.json({success: false, message: "Invalid credentials"})

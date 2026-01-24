@@ -12,9 +12,9 @@ const Login = ({setToken}) => {
         try {
             event.preventDefault()
             const response = await axios.post(backendUrl + '/api/user/admin', {email, password})
+            console.log(response)
             if(response.data.success){
                 setToken(response.data.token)
-                console.log(response)
             }
             else{
                 toast.error(response.data.message)
