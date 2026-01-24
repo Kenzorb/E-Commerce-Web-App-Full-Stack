@@ -1,4 +1,6 @@
 import React, { useState } from 'react'
+import axios from 'axios'
+import { backendUrl } from '../App.jsx'
 
 const Login = () => {
 
@@ -8,7 +10,8 @@ const Login = () => {
     const onSubmitHandler = async(event) => {
         try {
             event.preventDefault()
-            
+            const response = await axios.post(backendUrl + '/api/user/admin', {email, password})
+            console.log(response)
         }
         catch (error) {
             
