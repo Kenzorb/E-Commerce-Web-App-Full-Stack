@@ -16,10 +16,19 @@ const Add = () => {
     const [bestseller, setBestseller] = useState(false)
     const [sizes, setSizes] = useState([])
 
-    
+    const onSubmitHandler = async(e) => {
+        e.preventDefault()
+
+        try {
+            const formData = new FormData()
+        }
+        catch (error) {
+            
+        }
+    }
 
     return (
-        <form className='flex flex-col w-full items-start gap-3'>
+        <form onSubmit={onSubmitHandler} className='flex flex-col w-full items-start gap-3'>
             <div>
                 <p className='mb-2'>Upload Image</p>
 
