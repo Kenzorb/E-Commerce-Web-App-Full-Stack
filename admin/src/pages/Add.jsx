@@ -21,6 +21,8 @@ const Add = () => {
 
         try {
             const formData = new FormData()
+
+            formData.append("name", name)
         }
         catch (error) {
             
