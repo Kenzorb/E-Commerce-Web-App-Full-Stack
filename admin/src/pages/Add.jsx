@@ -1,7 +1,9 @@
 import React, { useState } from 'react'
 import { assets } from '../assets/assets'
+import axios from 'axios'
+import { backendUrl } from '../App'
 
-const Add = () => {
+const Add = ({token}) => {
 
     const [image1, setImage1] = useState(false)
     const [image2, setImage2] = useState(false)
@@ -11,9 +13,9 @@ const Add = () => {
     const [name, setName] = useState("")
     const [description, setDescription] = useState("")
     const [price, setPrice] = useState("")
-    const [category, setCategory] = useState("")
-    const [subCategory, setSubCategory] = useState("")
-    const [bestseller, setBestseller] = useState(false)
+    const [category, setCategory] = useState("Men")
+    const [subCategory, setSubCategory] = useState("Topwear")
+    const [bestSeller, setBestSeller] = useState(false)
     const [sizes, setSizes] = useState([])
 
     const onSubmitHandler = async(e) => {
@@ -23,6 +25,21 @@ const Add = () => {
             const formData = new FormData()
 
             formData.append("name", name)
+            formData.append("description", description)
+            formData.append("price", price)
+            formData.append("category", category)
+            formData.append("subCategory", subCategory)
+            formData.append("bestSeller", bestSeller)
+            formData.append("sizes", JSON.stringify(sizes))
+
+            image1 && formData.append("image1", image1)
+            image2 && formData.append("image2", image2)
+            image3 && formData.append("image3", image3)
+            image4 && formData.append("image4", image4)
+
+            const response = await axios.post(backendUrl + "/api/product/add", formData, {headers: {token}})
+
+            console.log(response.data)
         }
         catch (error) {
             
@@ -111,8 +128,8 @@ const Add = () => {
             </div>
 
             <div className='flex gap-2 mt-2'>
-                <input onChange={() => setBestseller(prev => !prev)} checked={bestseller} type="checkbox" id="bestseller" />
-                <label className='cursor-pointer' htmlFor="bestseller">Add to bestseller</label>
+                <input onChange={() => setBestSeller(prev => !prev)} checked={bestSeller} type="checkbox" id="bestSeller" />
+                <label className='cursor-pointer' htmlFor="bestSeller">Add to bestseller</label>
             </div>
 
             <button className='w-28 py-3 mt-4 bg-black text-white' type="submit">ADD</button>
