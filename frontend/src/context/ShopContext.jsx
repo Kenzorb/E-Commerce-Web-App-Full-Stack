@@ -13,7 +13,7 @@ const ShopContextProvider = (props) => {
     const backendUrl = import.meta.env.VITE_BACKEND_URL
     const [search, setSearch] = useState('')
     const [showSearch, setShowSearch] = useState(false)
-    const [cartItems, setCardItems] = useState({})
+    const [cartItems, setCartItems] = useState({})
     const [products, setProducts] = useState([])
     const [token, setToken] = useState('')
     const navigate = useNavigate()  //hook for navigation
@@ -38,8 +38,8 @@ const ShopContextProvider = (props) => {
             cartData[itemId] = {}
             cartData[itemId][size] = 1
         }
-        setCardItems(cartData)
-
+        setCartItems(cartData)
+        
         if(token){
             try {
                 await axios.post(backendUrl + '/api/cart/add', {itemId, size}, {headers: {token}})
@@ -77,7 +77,17 @@ const ShopContextProvider = (props) => {
 
         cartData[itemId][size] = quantity
 
-        setCardItems(cartData)
+        setCartItems(cartData)
+
+        if(token){
+            try {
+                await axios.post(backendUrl + '/api/cart/update', {itemId, size, quantity}, {headers: {token}})
+            }
+            catch (error) {
+                console.log(error)
+                toast.error(error.message)
+            }
+        }
     }
 
     const getCartAmount = () => {
@@ -114,6 +124,19 @@ const ShopContextProvider = (props) => {
         }
     }
 
+    const getUserCart = async(token) => {
+        try {
+            const response = await axios.post(backendUrl + '/api/cart/get', {}, {headers: {token}})
+            if(response.data.success){
+                setCartItems(response.data.cartData)
+            }
+        }
+        catch (error) {
+            console.log(error)
+            toast.error(error.message)
+        }
+    }
+
     useEffect(() => {
         getProductsData()
     }, [])
@@ -121,6 +144,7 @@ const ShopContextProvider = (props) => {
     useEffect(() => {
         if(!token && localStorage.getItem('token'))
             setToken(localStorage.getItem('token'))
+            getUserCart(localStorage.getItem('token'))
     }, [])
 
     const value = {
