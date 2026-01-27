@@ -1,8 +1,32 @@
-
+import orderModel from "../models/orderModel"
+import userModel from "../models/userModel"
 
 // Placing orders using "Cash On Delivery" Method
 const placeOrder = async(request, response) => {
+    try {
+        const {userId, items, amount, address} = request.body
 
+        const orderData = {
+            userId,
+            items,
+            address,
+            amount,
+            paymentMethod: "COD",
+            payment: false,
+            date: Date.now()
+        }
+
+        const newOrder = new orderModel(orderData)
+        await newOrder.save()
+
+        await userModel.findByIdAndUpdate(userId, {cartData:{}})
+
+        response.json({success: true, message: "Order Placed"})
+    }
+    catch (error) {
+        console.log(error)
+        response.json({success: false, message: error.message})
+    }
 }
 
 // Placing orders using "Stripe" Method
