@@ -46,7 +46,16 @@ const allOrders = async(request, response) => {
 
 // User Orders data for Frontend
 const userOrders = async(request, response) => {
-    
+    try {
+        const { userId } = request.body
+
+        const orders = await orderModel.find({ userId })
+        response.json({success: true, orders})
+    }
+    catch (error) {
+        console.log(error)
+        response.json({success: false, message: error.message})
+    }
 }
 
 // update order status from Admin Panel
