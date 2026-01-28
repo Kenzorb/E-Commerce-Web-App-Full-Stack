@@ -41,7 +41,14 @@ const placeOrderRazorpay = async(request, response) => {
 
 // All Orders data for Admin Panel
 const allOrders = async(request, response) => {
-    
+    try {
+        const orders = await orderModel.find({})
+        response.json({success: true, orders})
+    }
+    catch (error) {
+        console.log(error)
+        response.json({success: false, message: error.message})
+    }
 }
 
 // User Orders data for Frontend
