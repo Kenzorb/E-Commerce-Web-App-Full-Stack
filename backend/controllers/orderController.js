@@ -67,7 +67,16 @@ const userOrders = async(request, response) => {
 
 // update order status from Admin Panel
 const updateStatus = async(request, response) => {
-    
+    try {
+        const { orderId, status } = request.body
+        
+        await orderModel.findByIdAndUpdate(orderId, { status })
+        response.json({success: true, message: 'Status Updated'})
+    }
+    catch (error) {
+        console.log(error)
+        response.json({success: false, message: error.message})
+    }
 }
 
 export { placeOrder, placeOrderStripe, placeOrderRazorpay, allOrders, userOrders, updateStatus } 
