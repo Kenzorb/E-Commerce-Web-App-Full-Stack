@@ -1,5 +1,9 @@
 import orderModel from "../models/orderModel.js"
 import userModel from "../models/userModel.js"
+import Stripe from 'stripe'
+
+// gateway initialized
+const stripe = new Stripe(process.env.STRIPE_SECRET_KEY)
 
 // Placing orders using "Cash On Delivery" Method
 const placeOrder = async(request, response) => {
