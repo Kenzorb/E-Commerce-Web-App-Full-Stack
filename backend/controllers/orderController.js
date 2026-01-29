@@ -93,6 +93,27 @@ const placeOrderStripe = async(request, response) => {
     }
 }
 
+// Verify Stripe
+const verifyStripe = async(request, response) => {
+    const { orderId, success, userId } = request.body
+
+    try {
+        if(success === "true"){
+            await orderModel.findByIdAndUpdate(orderId, {payment: true})
+            await userModel.findByIdAndUpdate(userId, {cartData: {}})
+            response.json({success: true})
+        }
+        else{
+            await orderModel.findByIdAndDelete(orderId)
+            response.json({success: false})
+        }
+    }
+    catch (error) {
+        console.log(error)
+        response.json({success: false, message: error.message})
+    }
+}
+
 // Placing orders using "Razorpay" Method
 const placeOrderRazorpay = async(request, response) => {
     
@@ -138,4 +159,4 @@ const updateStatus = async(request, response) => {
     }
 }
 
-export { placeOrder, placeOrderStripe, placeOrderRazorpay, allOrders, userOrders, updateStatus } 
+export { placeOrder, placeOrderStripe, placeOrderRazorpay, allOrders, userOrders, updateStatus, verifyStripe } 
