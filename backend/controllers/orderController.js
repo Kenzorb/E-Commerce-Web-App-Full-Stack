@@ -2,6 +2,10 @@ import orderModel from "../models/orderModel.js"
 import userModel from "../models/userModel.js"
 import Stripe from 'stripe'
 
+// global variables
+const currency = 'SGD'
+const deliveryCharge = 10
+
 // gateway initialized
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY)
 
@@ -35,7 +39,58 @@ const placeOrder = async(request, response) => {
 
 // Placing orders using "Stripe" Method
 const placeOrderStripe = async(request, response) => {
-    
+    try {
+        const {userId, items, amount, address} = request.body
+        const { origin } = request.headers
+
+        const orderData = {
+            userId,
+            items,
+            address,
+            amount,
+            paymentMethod: "Stripe",
+            payment: false,
+            date: Date.now()
+        }
+
+        const newOrder = new orderModel(orderData)
+        await newOrder.save()
+
+        const line_items = items.map((item) => ({
+            price_data: {
+                currency: currency,
+                product_data: {
+                    name: item.name
+                },
+                unit_amount: item.price * 100
+            },
+            quantity: item.quantity
+        }))
+
+        line_items.push({
+            price_data: {
+                currency: currency,
+                product_data: {
+                    name: 'Delivery Charges'
+                },
+                unit_amount: deliveryCharge * 100
+            },
+            quantity: 1
+        })
+
+        const session = await stripe.checkout.sessions.create({
+            success_url: `${origin}/verify?success=true&orderId=${newOrder._id}`,
+            cancel_url: `${origin}/verify?success=true&orderId=${newOrder._id}`,
+            line_items,
+            mode: 'payment',
+        })
+
+        response.json({success: true, session_url: session.url})
+    }
+    catch (error) {
+        console.log(error)
+        response.json({success: false, message: error.message})
+    }
 }
 
 // Placing orders using "Razorpay" Method
