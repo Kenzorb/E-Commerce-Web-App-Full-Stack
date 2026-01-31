@@ -121,7 +121,40 @@ const verifyStripe = async(request, response) => {
 
 // Placing orders using "Razorpay" Method
 const placeOrderRazorpay = async(request, response) => {
-    
+    try {
+        const {userId, items, amount, address} = request.body
+
+        const orderData = {
+            userId,
+            items,
+            address,
+            amount,
+            paymentMethod: "Razorpay",
+            payment: false,
+            date: Date.now()
+        }
+
+        const newOrder = new orderModel(orderData)
+        await newOrder.save()
+
+        const options = {
+            amount: amount * 100,
+            currency: currency,
+            receipt: newOrder._id.toString()
+        }
+
+        await razorpayInstance.orders.create(options, (error, order) => {
+            if(error){
+                console.log(error)
+                return response.json({success: false, message: error})
+            }
+            response.json({success: true, order})
+        })
+    }
+    catch (error) {
+        console.log(error)
+        response.json({success: false, message: error.message})
+    }
 }
 
 // All Orders data for Admin Panel
