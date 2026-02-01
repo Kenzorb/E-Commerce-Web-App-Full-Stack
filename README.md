@@ -6,6 +6,7 @@ The app supports online payments via **Stripe** and **Razorpay**, with a clean a
 ---
 
 ## 🌐 Live Demo
+> ℹ️ The frontend and admin panel are deployed separately on Vercel and communicate with the backend API via REST.
 
 | Service | URL |
 |------|-----|
