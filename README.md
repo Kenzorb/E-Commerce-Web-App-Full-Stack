@@ -7,14 +7,12 @@ The app supports online payments via **Stripe** and **Razorpay**, with a clean a
 
 ## 🌐 Live Demo
 
-- **Frontend (Customer Storefront)**  
-  👉 https://e-commerce-frontend-nine-sable.vercel.app
+| Service | URL |
+|------|-----|
+| Frontend | https://e-commerce-frontend-nine-sable.vercel.app |
+| Admin Panel | https://e-commerce-admin-seven-nu.vercel.app |
+| Backend API | https://e-commerce-backend-ruby-alpha.vercel.app |
 
-- **Admin Panel**  
-  👉 https://e-commerce-admin-seven-nu.vercel.app
-
-- **Backend API**  
-  👉 https://e-commerce-backend-ruby-alpha.vercel.app
 
 ---
 
