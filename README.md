@@ -37,6 +37,8 @@ The app supports online payments via **Stripe** and **Razorpay**, with a clean a
 ├── backend/ # Express + MongoDB API
 └── README.md
 
+---
+
 ## ✨ Features
 
 ### 🛍️ User / Frontend
