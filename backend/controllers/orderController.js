@@ -157,6 +157,27 @@ const placeOrderRazorpay = async(request, response) => {
     }
 }
 
+//Verify razorpay
+const verifyRazorpay = async(request, response) => {
+    try {
+        const { userId, razorpay_order_id } = request.body
+
+        const orderInfo = await razorpayInstance.orders.fetch(razorpay_order_id)
+        if(orderInfo.status === 'paid'){
+            await orderModel.findByIdAndUpdate(orderInfo.receipt, {payment: true})
+            await userModel.findByIdAndUpdate(userId, {cartData: {}})
+            response.json({success: true, message: "Payment Successful"})
+        }
+        else{
+            response.json({success: false, message: "Payment Failed"})
+        }
+    }
+    catch (error) {
+        console.log(error)
+        response.json({success: false, message: error.message})
+    }
+}
+
 // All Orders data for Admin Panel
 const allOrders = async(request, response) => {
     try {
@@ -197,4 +218,4 @@ const updateStatus = async(request, response) => {
     }
 }
 
-export { placeOrder, placeOrderStripe, placeOrderRazorpay, allOrders, userOrders, updateStatus, verifyStripe } 
+export { placeOrder, placeOrderStripe, placeOrderRazorpay, allOrders, userOrders, updateStatus, verifyStripe, verifyRazorpay } 
